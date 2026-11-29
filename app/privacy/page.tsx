@@ -5,7 +5,7 @@ import { LegalHero, SiteFooter, SiteHeader } from '@/components/site-chrome';
 export const metadata = pageMetadata(
   'privacy',
   'プライバシーポリシー | SOFT TENNIS SPARK',
-  'ソフトテニススパークにおけるゲームデータ、Game Center、利用状況の分析、広告、App内課金の情報の取り扱いについて。',
+  'ソフトテニススパークにおけるゲームデータ、Game Center、Epic Online Services、利用状況の分析、広告、App内課金の情報の取り扱いについて。',
 );
 
 export default function PrivacyPage() {
@@ -32,13 +32,17 @@ export default function PrivacyPage() {
 
         <article className="document-body">
           <p className="updated">
-            制定：2026年9月4日 ／ 最終更新：2026年11月27日
+            制定：2026年9月4日 ／ 最終更新：2026年11月30日
           </p>
 
           <section>
             <h2>Androidクローズドテスト版の情報の取扱い</h2>
             <p>
               Androidクローズドテスト版は、プロフィール、操作・表示などの設定、練習記録、ゲームの進行状況を端末内に保存します。通信対戦では、ゲスト認証、部屋の作成・検索および試合通信にEpic Online Services（EOS）を利用します。接続時にはゲスト識別子とIPアドレスなどの接続情報がEOSで処理されます。対戦中は、試合の同期に必要な操作・試合状態と、名前や装備などのゲーム内プロフィールが対戦相手とやり取りされます。
+            </p>
+            <p>
+              端末同士が直接接続する場合は、接続に必要なIPアドレスが対戦相手の端末に伝わることがあります。EOSのサービスは、リクエスト元のIPアドレスを記録する場合があり、Epicの説明ではこのログは30日間保管されます。
+              <a href="https://dev.epicgames.com/docs/epic-online-services/eos-overview">Epic Online Servicesのデータ保管の説明</a>
             </p>
             <p>
               リプレイや共有用画像は端末内で作成します。共有を選ぶと、選択したアプリに画像・動画と共有文が渡ります。Androidの設定から本アプリのストレージを消去するか、アプリをアンインストールすると、端末内の保存データを削除できます。通信対戦に関する情報の取扱いや削除については、このページの窓口からお問い合わせください。Epicアカウントを使うフレンド機能、ランキング、広告、アプリ内購入、クラウド保存は、このテスト版の対象外です。以下の説明はiOS版を対象とします。
