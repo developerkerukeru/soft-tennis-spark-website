@@ -1687,11 +1687,23 @@ h2 {
 .faq-grid p { font-size: 16px; }
 .release-status { font-size: 16px; }
 .news-strip p { font-size: 14px; }
-.news-strip time { font-size: 12px; }
+.news-strip time { font-size: 14px; }
+.feature-heading { margin: 42px 0 0; font-size: 22px; line-height: 1.6; }
+.update-support { font-size: 16px; margin-top: 24px; }
+.update-support a, .support-notice a { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; }
+.support-notice { padding: 30px; margin: 0 0 40px; border: 1px solid #4a9da2; border-radius: 8px; background: #102439; scroll-margin-top: 24px; }
+.support-notice h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.5; }
+.support-notice p, .support-notice li { font-size: 16px; line-height: 1.9; color: #c2d6e1; }
+.support-notice ol { padding-left: 24px; }
+.support-notice li { padding-left: 4px; margin-block: 18px; }
+.support-notice strong, .support-notice span { display: block; }
+.support-notice strong { color: #ecfbff; }
+#save-help, #contact-title { scroll-margin-top: 24px; }
 @media (max-width: 600px) {
   .release-updates { padding-block: 48px; }
   .update-grid { grid-template-columns: 1fr; }
   .update-grid article { padding: 22px; }
   .release-updates .section-title { align-items: start; }
   .support-download .button { padding-inline: 12px; font-size: 14px; }
+  .support-notice { padding: 20px; }
 }

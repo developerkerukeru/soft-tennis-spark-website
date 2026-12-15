@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { pageMetadata, siteUrl } from '@/lib/seo';
-import { appRelease } from '@/lib/release';
+import { appRelease, releaseDateLabel } from '@/lib/release';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { GameGallery } from '@/components/game-gallery';
 
@@ -25,9 +25,11 @@ export default function Home() {
             alternateName: 'ソフトテニススパーク',
             url: siteUrl + '/',
             description:
-              'iPhone・iPad向けの3Dソフトテニスゲーム。練習、大会、Game Centerによる2人・4人の通信対戦に対応。App Storeで配信中。基本プレイ無料。',
+              'iPhone・iPad向けの3Dソフトテニスゲーム。練習、大会、ランクマッチ、部屋番号による友達対戦に対応。App Storeで配信中。基本プレイ無料。',
             inLanguage: ['ja', 'en'],
             datePublished: appRelease.releasedAt,
+            dateModified: appRelease.updatedAt,
+            softwareVersion: appRelease.version,
             sameAs: appRelease.storeUrl,
             offers: {
               '@type': 'Offer',
@@ -95,9 +97,9 @@ export default function Home() {
       </section>
       <div className="news-strip">
         <span>NEWS</span>
-        <time dateTime={appRelease.updatedAt}>2026.11.22</time>
+        <time dateTime={appRelease.updatedAt}>{appRelease.updatedAt.replaceAll('-', '.')}</time>
         <p>
-          バージョン1.0.1を公開。友達とのペア参加、スタンプ、練習ランキングに対応しました。
+          バージョン{appRelease.version}を公開。対戦相手の再募集、アプリ復帰時の再接続、ランキングの動作を改善しました。
         </p>
         <a href="#updates">更新内容</a>
       </div>
@@ -157,31 +159,29 @@ export default function Home() {
               <span className="mode-index">02 / TOURNAMENT</span>
               <h3>大会</h3>
               <p>
-                地区大会から全国・世界、そして天界大会へ。シングルスで個性豊かなCPU選手と対戦し、各大会の優勝を目指します。獲得したコインや育成の星で、選手やラケットを強化できます。
+                地区大会から全国・世界、そして天界大会へ。シングルスで個性豊かなCPU選手と対戦し、優勝を目指します。ダブルス（β版）では、CPUや友達とペアを組んで3段階の難易度に挑戦できます。
               </p>
               <div className="mode-tags">
                 <span>CPU対戦</span>
-                <span>選手の育成</span>
+                <span>ダブルスβ版</span>
               </div>
             </article>
             <article>
               <span className="mode-index">
-                03 / ONLINE <b>β版</b>
+                03 / ONLINE
               </span>
               <h3>通信対戦</h3>
               <p>
-                Game
-                Centerを使って、2人のシングルス・4人のダブルスを楽しめます。友達とペアを組んで対戦相手を探したり、友達同士で再戦したりできます。試合の合間にはスタンプで挨拶できます。
+                「誰かと対戦」では、勝敗に応じてランクポイント（RP）が増減します。友達とは6桁の部屋番号で合流。シングルスやダブルスを楽しめて、友達対戦のダブルスは足りない人数をCPUで補えます。
               </p>
               <div className="mode-tags">
                 <span>2人 / 4人</span>
-                <span>Game Center</span>
+                <span>ランクマッチ / 友達対戦</span>
               </div>
             </article>
           </div>
           <p className="fine-print">
-            通信対戦・ランキングにはインターネット接続とGame
-            Centerへのサインインが必要です。ダブルスの通信対戦には4人の参加者が必要です。通信対戦はβ版として提供しています。
+            通信対戦・ランキングにはインターネット接続が必要です。友達と遊ぶときは、全員のアプリを最新版に更新してください。以前のGame Centerの戦績は、同じアカウントでサインインして引き継げます。
           </p>
         </div>
       </section>
@@ -290,13 +290,19 @@ export default function Home() {
       <section className="release-updates section-wrap" id="updates" aria-labelledby="updates-title">
         <div className="section-title">
           <div><p className="eyebrow">UPDATE</p><h2 id="updates-title">バージョン{appRelease.version}の更新内容</h2></div>
-          <p><time dateTime={appRelease.updatedAt}>2026年11月22日公開</time><br />App Storeからアップデートできます。</p>
+          <p><time dateTime={appRelease.updatedAt}>{releaseDateLabel(appRelease.updatedAt)}公開</time><br />App Storeからアップデートできます。</p>
         </div>
         <div className="update-grid">
-          <article><h3>友達とペアで通信対戦</h3><p>友達と一緒にダブルスの対戦相手を探せます。シングルス・ダブルスの「どちらでも」での募集や、友達との再戦にも対応しました。</p></article>
-          <article><h3>スタンプで挨拶</h3><p>対戦相手やペアに、スタンプで挨拶や声かけができます。試合終了後にも送り合えます。</p></article>
-          <article><h3>ハートを使わず練習</h3><p>練習はハート消費なしで遊べるようになりました。6種類の練習で、成功数と連続成功数の世界ランキングにも挑戦できます。</p></article>
-          <article><h3>操作とチュートリアルを改善</h3><p>コース感度の調整や操作ボタンの左右入れ替えに対応。チュートリアルの見本再生・タイミング案内と、オーバーサーブの打ちやすさも改善しました。</p></article>
+          <article><h3>対戦相手の再募集を修正</h3><p>募集とキャンセルを繰り返した後、もう一度対戦相手を探せなくなることがある問題を修正しました。</p></article>
+          <article><h3>再接続とランキングを改善</h3><p>アプリに戻ったときの再接続、ランキングの読み込み、試合結果の反映を改善しました。</p></article>
+        </div>
+        <p className="update-support"><Link href="/support#online-help">通信対戦でお困りの方へ</Link></p>
+        <h3 className="feature-heading">これまでのアップデートで追加された機能</h3>
+        <div className="update-grid">
+          <article><h3>ランクマッチと待機中の練習</h3><p>シングルス・ダブルスで共通のランクを使い、近いRPの相手と当たりやすくなります。対戦相手を待つ間も練習できます。</p></article>
+          <article><h3>部屋番号で友達と合流</h3><p>6桁の部屋番号を伝えて、一緒の部屋で対戦できます。友達対戦のダブルスでは、CPUを加えて遊ぶこともできます。</p></article>
+          <article><h3>スコアやリプレイを共有</h3><p>試合結果やランク戦績を画像でシェア。対応する試合ではポイントごとのリプレイを見返し、プレーを動画で共有できます。</p></article>
+          <article><h3>クラウド保存とデータ引き継ぎ</h3><p>アプリ情報の「データの保存・引き継ぎ」から、アカウントの連携とクラウド保存ができます。機種変更の前に保存状況を確認しましょう。</p></article>
         </div>
         <p className="fine-print">詳しい更新内容は<a href={appRelease.storeUrl}>App Storeのバージョン履歴</a>をご覧ください。</p>
       </section>
