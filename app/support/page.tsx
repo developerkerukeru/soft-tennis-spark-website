@@ -16,8 +16,8 @@ export const metadata = pageMetadata(
 );
 
 const faqs = [
-  { icon: Gamepad2, title: "どの端末で遊べますか？", body: "iOS 16.4以降のiPhone、iPadOS 16.4以降のiPad向けにApp Storeで配信中です。このページはApp Store公開版のご案内です。" },
-  { icon: ShoppingBag, title: "無料で遊べますか？", body: "基本プレイ無料です。広告と、希望する方が購入できる有料アイテムが含まれます。商品内容・価格はアプリ内の購入画面でご確認ください。" },
+  { icon: Gamepad2, title: "どの端末で遊べますか？", body: "iOS 16.4以降のiPhone、iPadOS 16.4以降のiPad向けにApp Storeで配信中です。Android版はGoogle Playでクローズドテストを実施しています。対応端末はGoogle Playでご確認ください。" },
+  { icon: ShoppingBag, title: "無料で遊べますか？", body: "基本プレイ無料で、広告が含まれます。Android版のショップではゲーム内コインを使います。このページの有料商品の購入や購入の復元に関する説明はiOS版向けです。" },
   { icon: Users, title: "友達と対戦するには？", body: "「友達と対戦」で部屋を作り、表示された6桁の部屋番号を相手に伝えてください。参加する全員が、同じ通信方式に対応した最新版のアプリを使う必要があります。友達対戦のダブルスでは、足りない人数をCPUで補えます。" },
   { icon: Users, title: "ランクマッチはどんな仕組みですか？", body: "「誰かと対戦」の勝敗に応じてランクポイント（RP）が増減します。シングルスとダブルスでランクは共通で、近いRPの相手と当たりやすくなります。募集を待つ間は練習できます。" },
   { icon: Users, title: "以前のGame Centerの戦績を引き継ぎたい", body: "以前と同じGame Centerアカウントでサインインしてください。通信に接続すると、対象のランク成績と練習記録を順次引き継ぎます。移行状況はアプリ内の案内をご確認ください。Game Centerからの戦績移行と、クラウドに保存した進行データの引き継ぎは別の機能です。" },
@@ -44,12 +44,24 @@ export default function SupportPage() {
           description="ダウンロード、遊び方、通信対戦、購入についてのよくある質問をまとめています。"
         />
 
-        <div className="support-download"><a href={appRelease.storeUrl} className="button button-primary">App Storeでダウンロード・更新</a><p>バージョン{appRelease.version}の公開内容に合わせたご案内です（{releaseDateLabel(appRelease.checkedAt)}確認）。</p></div>
+        <div className="support-download"><a href={appRelease.storeUrl} className="button button-primary">App Storeでダウンロード・更新</a><p>iOS版のご案内はバージョン{appRelease.version}に基づいています（{releaseDateLabel(appRelease.checkedAt)}確認）。</p></div>
+
+        <section className="support-notice" id="android" aria-labelledby="android-title">
+          <p className="eyebrow">ANDROID</p>
+          <h2 id="android-title">Android版をテスト中の方へ</h2>
+          <p>参加に使ったGoogleアカウントでGoogle Playを開き、最新版に更新してください。ゲームを始める際のアカウント連携は任意です。</p>
+          <ol>
+            <li><strong>遠くの友達と遊ぶ</strong><span>「友達と対戦」で、部屋番号または事前に決めた合言葉を使います。全員が同じ通信方式に対応していることをご確認ください。</span></li>
+            <li><strong>近くの友達と遊ぶ</strong><span>BluetoothとWi-Fiをオンにし、周囲の端末の検出を許可します。Android 12L以前では位置情報の許可も必要です。両方の画面の確認コードが同じ場合に接続してください。</span></li>
+            <li><strong>機種変更する</strong><span>元の端末でGoogleアカウントを連携し、自動保存の完了を確認します。新しいAndroid端末で同じGoogleアカウントを選びます。iPhoneから移る場合も、先にiPhoneでGoogleを連携してください。</span></li>
+          </ol>
+          <Link href="/privacy/#delete" className="intro-more">ゲームアカウント・データの削除依頼</Link>
+        </section>
 
         <section className="support-notice" id="online-help" aria-labelledby="online-help-title">
           <p className="eyebrow">ONLINE SUPPORT</p>
           <h2 id="online-help-title">通信対戦でお困りの方へ</h2>
-          <p>バージョン{appRelease.version}では、募集とキャンセルの繰り返しで再募集できなくなる問題を修正し、再接続とランキングの動作を改善しました。まずはApp Storeで更新をご確認ください。</p>
+          <p>iOS版バージョン{appRelease.version}では、募集とキャンセルの繰り返しで再募集できなくなる問題を修正し、再接続とランキングの動作を改善しました。ご利用のストアで更新をご確認ください。</p>
           <ol>
             <li><strong>参加者全員のアプリを更新する</strong><span>以前の通信方式のアプリとは一緒に遊べない場合があります。友達対戦では、6桁の部屋番号も確認してください。</span></li>
             <li><strong>通信状態を確認して開き直す</strong><span>接続や読み込みが進まない場合は、アプリを完全に終了して起動し直してください。必要に応じてWi-Fi・モバイル通信を切り替えてお試しください。</span></li>
@@ -83,7 +95,7 @@ export default function SupportPage() {
           <p className="section-number">CONTACT</p>
           <h2 id="contact-title">お問い合わせ</h2>
           <p>
-            不具合、ご質問、ご要望は、以下のメールアドレスまでお問い合わせください。アプリのバージョン、iPhone・iPadの機種、iOS・iPadOSのバージョン、問題が発生した画面・手順・日時、エラー文を添えていただくと、確認がスムーズです。App Store版かTestFlight版かもお知らせください。パスワードや認証コードは送らないでください。
+            不具合、ご質問、ご要望は、以下のメールアドレスまでお問い合わせください。アプリのバージョン、端末の機種、OSのバージョン、問題が発生した画面・手順・日時、エラー文を添えていただくと、確認がスムーズです。Google Play版、App Store版、TestFlight版のどれかもお知らせください。パスワードや認証コードは送らないでください。
           </p>
           <a
             className="contact-route"

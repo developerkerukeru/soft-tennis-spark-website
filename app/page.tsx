@@ -318,6 +318,7 @@ export default function Home() {
             </p>
             <a href={appRelease.storeUrl} className="button button-primary download-button">App Storeでダウンロード</a>
             <p className="download-note">基本プレイ無料 / 広告・App内課金あり</p>
+            <p className="download-note"><Link href="/support/#android">Android版のクローズドテストに参加中の方へ</Link></p>
           </div>
           <div className="spec-panel">
             <h3>ゲーム情報</h3>
