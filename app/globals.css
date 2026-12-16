@@ -1680,6 +1680,8 @@ h2 {
 .update-grid p { margin: 0; font-size: 16px; line-height: 1.9; color: #b9d2d9; }
 .release-updates .fine-print a { text-decoration: underline; text-underline-offset: 4px; }
 .download-button { margin-top: 24px; max-width: 100%; }
+.store-coming-soon { margin: 16px 0 0; color: #c2d6e1; font-size: 14px; line-height: 1.8; }
+.store-coming-soon span { display: block; margin-bottom: 2px; color: var(--cyan); font-size: 14px; font-weight: 700; }
 .start-inner .download-note { margin-top: 12px; font-size: 14px; color: #c2d6e1; }
 .support-download { margin: 0 0 32px; }
 .support-download p { font-size: 14px; line-height: 1.8; color: #b9d2d9; }

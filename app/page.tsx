@@ -92,6 +92,7 @@ export default function Home() {
           <a href={appRelease.storeUrl} className="button button-primary">
             App Storeでダウンロード
           </a>
+          <p className="store-coming-soon"><span>Android版</span>Google Playでも近日配信予定</p>
           <a href="#game" className="intro-more">ゲーム紹介を見る</a>
         </div>
       </section>
@@ -317,6 +318,7 @@ export default function Home() {
               iPhone・iPad向けに配信中
             </p>
             <a href={appRelease.storeUrl} className="button button-primary download-button">App Storeでダウンロード</a>
+            <p className="store-coming-soon"><span>Android版</span>Google Playでも近日配信予定</p>
             <p className="download-note">基本プレイ無料 / 広告・App内課金あり</p>
             <p className="download-note"><Link href="/support/#android">Android版のクローズドテストに参加中の方へ</Link></p>
           </div>
