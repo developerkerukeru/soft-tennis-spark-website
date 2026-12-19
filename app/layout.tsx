@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     template: '%s | SOFT TENNIS SPARK',
   },
   description:
-    'iPhone・iPad向け3Dソフトテニスゲーム「SOFT TENNIS SPARK」の公式サイト。App Storeで配信中。基本プレイ無料。ゲーム紹介、更新情報、サポート。',
+    'iOS・Android向け3Dソフトテニスゲーム「SOFT TENNIS SPARK」の公式サイト。App Store・Google Playで配信中。基本プレイ無料。ゲーム紹介、更新情報、サポート。',
   openGraph: {
     type: 'website',
     locale: 'ja_JP',
     siteName: 'SOFT TENNIS SPARK',
     title: 'SOFT TENNIS SPARK 公式サイト',
     description:
-      'iPhone・iPad向け3Dソフトテニスゲーム。App Storeで配信中。練習・大会・2人／4人の通信対戦を楽しめます。基本プレイ無料。',
+      'iOS・Android向け3Dソフトテニスゲーム。App Store・Google Playで配信中。練習・大会・2人／4人の通信対戦を楽しめます。基本プレイ無料。',
     images: [
       {
         url: siteUrl + '/images/keyvisual.webp',

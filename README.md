@@ -86,3 +86,10 @@ npm run build:github
 - 規約の外部サービス・保存機能の事実説明を更新。既存のEOS等のプライバシー開示、標準EULAリンクは維持。構造化データの版情報とサイトマップ更新日を更新。
 - GitHub Pages用静的ビルド・TypeScript成功。4ページのH1・metadata・canonical・ローカルリンク/画像・構造化データを検証。ブラウザー390幅のホーム/サポート、320幅のサポート、1440幅の文書ページに横あふれなし。更新内容→通信サポート→保存案内と規約・プライバシーの遷移、PC/モバイルの目視表示を確認。ブラウザーerror/warnなし。実機確認は含まない。
 - 根拠・検証記録はgit管理外のwork/app-store-20261215.json、work/history-20261215.json、work/release-seo-20261215.json。アプリ本体や配信設定の変更は含まない。
+
+## 2026-12-19 Android公開ページ・最新情報
+
+- Google Playの一般公開ページ（com.softtennisspark.game）でインストール表示、無料配信、12月19日の更新内容を確認。トップ・下部・最新情報・フッター・サポートに正式ストアリンクを追加し、近日配信予定とクローズドテストの表示を更新。
+- App Storeの公開APIとバージョン履歴で1.0.7（12月19日）を確認。友達対戦のチケット特典、デイリーガチャ最大7回、シーズン報酬をiOS版の更新情報として掲載。Androidは公開ストアで確認できた操作・近距離対戦・ランキング・描画の改善を掲載。
+- 合言葉と近距離対戦、スキル、操作方式、対応OSの紹介・metadata・構造化データ・サイトマップを更新。Androidの公開バージョン番号は公開本文で確認できなかったため記載せず、iOSの番号をAndroidに流用しない。
+- GitHub Pages用build・TypeScript、4ページのmetadata・canonical・H1・内部リンク/素材・JSON-LD検証成功。今回はブラウザーが利用不可のため目視確認なし。根拠はgit管理外のwork/google-play-20261219.html・txt、work/app-store-20261219.json、work/store-page-20261219.html、work/release-seo-20261219.json。

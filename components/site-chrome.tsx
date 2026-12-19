@@ -64,10 +64,11 @@ export function SiteFooter() {
               <strong>SPARK</strong>
             </span>
           </Link>
-          <p>iPhone・iPad向け3Dソフトテニスゲーム</p>
+          <p>iOS・Android向け3Dソフトテニスゲーム</p>
         </div>
         <nav aria-label="フッターナビゲーション">
           <a href={appRelease.storeUrl}>App Storeでダウンロード</a>
+          <a href={appRelease.androidStoreUrl}>Google Playでダウンロード</a>
           <Link href="/privacy">プライバシーポリシー</Link>
           <Link href="/terms">利用規約</Link>
           <Link href="/support">サポート</Link>

@@ -7,7 +7,7 @@ import { GameGallery } from '@/components/game-gallery';
 export const metadata = pageMetadata(
   '',
   'SOFT TENNIS SPARK（ソフトテニススパーク）公式サイト',
-  'SOFT TENNIS SPARKはiPhone・iPad向けの3Dソフトテニスゲーム。フリック操作でショットを打ち分け、練習・大会・2人のシングルス・4人のダブルスを楽しめます。iPhone・iPad向けにApp Storeで配信中。基本プレイ無料。',
+  'SOFT TENNIS SPARKはiOS・Android向けの3Dソフトテニスゲーム。フリック操作でショットを打ち分け、練習・大会・2人のシングルス・4人のダブルスを楽しめます。App Store・Google Playで配信中。基本プレイ無料。',
 );
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 export default function Home() {
@@ -25,12 +25,11 @@ export default function Home() {
             alternateName: 'ソフトテニススパーク',
             url: siteUrl + '/',
             description:
-              'iPhone・iPad向けの3Dソフトテニスゲーム。練習、大会、ランクマッチ、部屋番号による友達対戦に対応。App Storeで配信中。基本プレイ無料。',
+              'iOS・Android向けの3Dソフトテニスゲーム。練習、大会、ランクマッチ、合言葉や近距離通信による友達対戦に対応。App Store・Google Playで配信中。基本プレイ無料。',
             inLanguage: ['ja', 'en'],
             datePublished: appRelease.releasedAt,
             dateModified: appRelease.updatedAt,
-            softwareVersion: appRelease.version,
-            sameAs: appRelease.storeUrl,
+            sameAs: [appRelease.storeUrl, appRelease.androidStoreUrl],
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -39,8 +38,8 @@ export default function Home() {
               availability: 'https://schema.org/InStock',
               description: '基本プレイ無料。広告・App内課金あり。',
             },
-            gamePlatform: 'iOS',
-            operatingSystem: 'iOS 16.4 / iPadOS 16.4以降',
+            gamePlatform: ['iOS', 'Android'],
+            operatingSystem: ['iOS 16.4以降', 'iPadOS 16.4以降', 'Android'],
             genre: ['スポーツ', 'ソフトテニス'],
             image: siteUrl + '/images/keyvisual.webp',
             playMode: [
@@ -76,7 +75,7 @@ export default function Home() {
       </section>
       <section className="hero-intro">
         <div>
-          <p className="eyebrow">iPhone・iPad向けソフトテニスゲーム</p>
+          <p className="eyebrow">iOS・Android向けソフトテニスゲーム</p>
           <h1>
             SOFT TENNIS <em>SPARK</em>
           </h1>
@@ -87,12 +86,12 @@ export default function Home() {
           </p>
         </div>
         <div className="release-status">
-          <strong>App Storeで配信中</strong>
-          <small>基本プレイ無料 / 広告・App内課金あり</small>
+          <strong>App Store・Google Playで配信中</strong>
+          <small>基本プレイ無料 / 広告あり・iOS版はApp内課金あり</small>
           <a href={appRelease.storeUrl} className="button button-primary">
             App Storeでダウンロード
           </a>
-          <p className="store-coming-soon"><span>Android版</span>Google Playでも近日配信予定</p>
+          <a href={appRelease.androidStoreUrl} className="button button-google-play">Google Playでダウンロード</a>
           <a href="#game" className="intro-more">ゲーム紹介を見る</a>
         </div>
       </section>
@@ -100,7 +99,7 @@ export default function Home() {
         <span>NEWS</span>
         <time dateTime={appRelease.updatedAt}>{appRelease.updatedAt.replaceAll('-', '.')}</time>
         <p>
-          バージョン{appRelease.version}を公開。対戦相手の再募集、アプリ復帰時の再接続、ランキングの動作を改善しました。
+          Android版をGoogle Playで配信中。iOS版{appRelease.version}では、友達対戦の特典・デイリーガチャ・シーズン報酬を追加・更新しました。
         </p>
         <a href="#updates">更新内容</a>
       </div>
@@ -173,7 +172,7 @@ export default function Home() {
               </span>
               <h3>通信対戦</h3>
               <p>
-                「誰かと対戦」では、勝敗に応じてランクポイント（RP）が増減します。友達とは6桁の部屋番号で合流。シングルスやダブルスを楽しめて、友達対戦のダブルスは足りない人数をCPUで補えます。
+                「誰かと対戦」では、勝敗に応じてランクポイント（RP）が増減します。遠くの友達とは同じ5文字の合言葉で合流し、近くの友達とは近距離通信で遊べます。シングルスやダブルスを楽しめて、友達対戦のダブルスは足りない人数をCPUで補えます。
               </p>
               <div className="mode-tags">
                 <span>2人 / 4人</span>
@@ -237,7 +236,7 @@ export default function Home() {
             <em>プレイ設定</em>
           </h2>
           <p>
-            選手の能力を育てたり、ラケットや着せ替えを選んだりできます。
+            選手を育成し、ラケットや最大3つのスキルを組み合わせられます。打球エフェクトや通り名も選べます。
             <br />
             視点や操作ボタンも、遊びやすい設定に調整できます。
           </p>
@@ -251,13 +250,13 @@ export default function Home() {
             <div>
               <dt>縦画面・横画面に対応</dt>
               <dd>
-                iPhoneは縦画面・横画面、iPadは横画面で遊べます。iPhoneでは視点やショットボタンの位置・サイズを、縦横それぞれに設定できます。
+                iPhone・Androidは縦画面・横画面、iPadは横画面で遊べます。視点やショットボタンの位置・サイズも調整できます。
               </dd>
             </div>
             <div>
               <dt>操作をカスタマイズ</dt>
               <dd>
-                フリック感度・コース感度、操作ボタンの左右入れ替え、フリック方向への球種の割り当てを調整できます。ゲーム内の表示は日本語・英語に対応しています。
+                狙いたい方向へ打つ「フリックでコース指定」と、従来の「打点でコース指定」を選べます。感度やボタン配置も調整できます。ゲーム内の表示は日本語・英語に対応しています。
               </dd>
             </div>
           </dl>
@@ -290,22 +289,24 @@ export default function Home() {
       </section>
       <section className="release-updates section-wrap" id="updates" aria-labelledby="updates-title">
         <div className="section-title">
-          <div><p className="eyebrow">UPDATE</p><h2 id="updates-title">バージョン{appRelease.version}の更新内容</h2></div>
-          <p><time dateTime={appRelease.updatedAt}>{releaseDateLabel(appRelease.updatedAt)}公開</time><br />App Storeからアップデートできます。</p>
+          <div><p className="eyebrow">UPDATE</p><h2 id="updates-title">最新情報</h2></div>
+          <p><time dateTime={appRelease.updatedAt}>{releaseDateLabel(appRelease.updatedAt)}更新</time><br />各ストアからダウンロード・更新できます。</p>
         </div>
         <div className="update-grid">
-          <article><h3>対戦相手の再募集を修正</h3><p>募集とキャンセルを繰り返した後、もう一度対戦相手を探せなくなることがある問題を修正しました。</p></article>
-          <article><h3>再接続とランキングを改善</h3><p>アプリに戻ったときの再接続、ランキングの読み込み、試合結果の反映を改善しました。</p></article>
+          <article><h3>Android版をGoogle Playで配信中</h3><p>Androidでもソフトテニススパークを遊べるようになりました。最新の更新では、ショット操作、近距離対戦、ランクポイント・戦績の反映を改善し、画面のカクつきを軽減しました。</p><a href={appRelease.androidStoreUrl} className="intro-more">Google Playでダウンロード</a></article>
+          <article><h3>友達と遊んでガチャチケットを獲得</h3><p>iOS版{appRelease.version}では、友達と試合を最後まで遊ぶと、相手1人につき1回チケットを獲得。20人で合計60枚、5人ごとに限定の通り名ももらえます。期限はありません。</p></article>
+          <article><h3>デイリーガチャは最大7回に</h3><p>iOS版{appRelease.version}では、通信対戦を3・7・10試合終えると各1回、動画視聴で1回、2,000コインで1日3回まで引けます。チケットは別枠で利用できます。大会の協力プレイは試合数に含まれません。</p></article>
+          <article><h3>シーズン報酬を追加</h3><p>iOS版{appRelease.version}では、最終ランクに応じてコインやガチャチケットを獲得できます。世界ランキング100位以内には限定の通り名も。「通信対戦」の「報酬」で確認できます。</p></article>
         </div>
         <p className="update-support"><Link href="/support#online-help">通信対戦でお困りの方へ</Link></p>
         <h3 className="feature-heading">これまでのアップデートで追加された機能</h3>
         <div className="update-grid">
           <article><h3>ランクマッチと待機中の練習</h3><p>シングルス・ダブルスで共通のランクを使い、近いRPの相手と当たりやすくなります。対戦相手を待つ間も練習できます。</p></article>
-          <article><h3>部屋番号で友達と合流</h3><p>6桁の部屋番号を伝えて、一緒の部屋で対戦できます。友達対戦のダブルスでは、CPUを加えて遊ぶこともできます。</p></article>
+          <article><h3>合言葉・近距離通信で友達と対戦</h3><p>遠くの友達とは対戦形式・人数と5文字の合言葉を合わせて合流。近くの友達とは近距離通信で遊べます。友達対戦のダブルスでは、CPUを加えて遊ぶこともできます。</p></article>
           <article><h3>スコアやリプレイを共有</h3><p>試合結果やランク戦績を画像でシェア。対応する試合ではポイントごとのリプレイを見返し、プレーを動画で共有できます。</p></article>
           <article><h3>クラウド保存とデータ引き継ぎ</h3><p>アプリ情報の「データの保存・引き継ぎ」から、アカウントの連携とクラウド保存ができます。機種変更の前に保存状況を確認しましょう。</p></article>
         </div>
-        <p className="fine-print">詳しい更新内容は<a href={appRelease.storeUrl}>App Storeのバージョン履歴</a>をご覧ください。</p>
+        <p className="fine-print">詳しい更新内容は<a href={appRelease.storeUrl}>App Store</a>・<a href={appRelease.androidStoreUrl}>Google Play</a>をご覧ください。配信バージョンや一部機能はOSにより異なります。</p>
       </section>
       <section className="start-section" id="information">
         <div className="section-wrap start-inner">
@@ -315,12 +316,12 @@ export default function Home() {
             <p>
               SOFT TENNIS SPARK
               <br />
-              iPhone・iPad向けに配信中
+              iPhone・iPad・Android向けに配信中
             </p>
             <a href={appRelease.storeUrl} className="button button-primary download-button">App Storeでダウンロード</a>
-            <p className="store-coming-soon"><span>Android版</span>Google Playでも近日配信予定</p>
-            <p className="download-note">基本プレイ無料 / 広告・App内課金あり</p>
-            <p className="download-note"><Link href="/support/#android">Android版のクローズドテストに参加中の方へ</Link></p>
+            <a href={appRelease.androidStoreUrl} className="button button-google-play">Google Playでダウンロード</a>
+            <p className="download-note">基本プレイ無料 / 広告あり・iOS版はApp内課金あり</p>
+            <p className="download-note"><Link href="/support/#android">Android版の遊び方・サポート</Link></p>
           </div>
           <div className="spec-panel">
             <h3>ゲーム情報</h3>
@@ -335,7 +336,7 @@ export default function Home() {
               </div>
               <div>
                 <dt>対応端末</dt>
-                <dd>iPhone / iPad</dd>
+                <dd>iPhone / iPad / Android</dd>
               </div>
               <div>
                 <dt>プレイ人数</dt>
@@ -346,16 +347,16 @@ export default function Home() {
                 <dd>
                   基本プレイ無料
                   <br />
-                  <small>広告・App内課金あり</small>
+                  <small>広告あり・iOS版はApp内課金あり</small>
                 </dd>
               </div>
               <div>
-                <dt>配信開始</dt>
+                <dt>iOS版配信開始</dt>
                 <dd><time dateTime={appRelease.releasedAt}>2026年11月15日</time></dd>
               </div>
               <div>
                 <dt>対応OS</dt>
-                <dd>{appRelease.minimumOS}</dd>
+                <dd>{appRelease.minimumOS}<br />Androidの対応端末はGoogle Playをご確認ください。</dd>
               </div>
               <div>
                 <dt>対応言語</dt>
